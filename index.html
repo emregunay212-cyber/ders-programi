@@ -7,6 +7,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1546a0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="simge-192.png">
+<link rel="apple-touch-icon" href="simge-180.png">
+<meta name="apple-mobile-web-app-title" content="Ders programı">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#171a1f,#f1f3f5);--soft:light-dark(#565d67,#b5bcc5);--line:light-dark(#dfe3e8,#343a43);--top:#1546a0;--sun:#fff;--on:#1546a0;--t0:#1d62c9;--t1:#c2337a;--t2:#0f766e;--t3:#b04a0c;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1)}
@@ -50,6 +54,8 @@ button:active{transform:scale(.96)}
 .all{display:grid;grid-template-columns:18px 18px;gap:4px;place-content:center}
 .all b{width:18px;height:18px;border-radius:50%;background:#fff;transition:background 200ms ease}
 [aria-pressed=true] .all b{background:var(--c)}
+#ekle{display:flex;align-items:center;justify-content:center;max-width:560px;min-height:50px;margin-bottom:14px;border-radius:12px;background:var(--top);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+@media(display-mode:standalone){#ekle{display:none}}
 #renk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px;color:var(--ink);font-weight:600}
 #renk button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 8px;border:2px solid var(--line)}
 #renk button[aria-pressed=true]{border-color:var(--ink)}
@@ -131,6 +137,7 @@ dialog[open]{opacity:1}
 <main><div class="in" id="list"></div></main>
 <dialog id="sheet" aria-labelledby="sh"><div class="grip" id="grip"><h2 id="sh"></h2><p id="sp"></p></div><div id="sb"></div><button id="shut">Kapat</button></dialog>
 <footer><div class="in">
+<a id="ekle" href="ana-ekran.html">Telefonun ana ekranına ekle</a>
 <div id="renk" role="group" aria-label="Renk seçimi"></div>
 <p>Toprak Hoca’nın programında yalnızca başlangıç saatleri yazıyor. “Şu an derste” bilgisi için bu dersler 35 dakika, kulüp 30 dakika sayıldı.</p>
 <p>Halil İbrahim Hoca’nın Salı günü için görsel yoktu; o gün dersi yok kabul edildi.</p>
