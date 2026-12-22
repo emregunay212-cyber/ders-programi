@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ders programımız</title>
+<meta name="claude:search" content="Dört öğretmenin haftalık ders programı. Telefonda alt çubuktan veya kaydırarak gün, üstten öğretmen seçilir; sınıf veya laboratuvar aranır; bugün kimin derste, kimin boş olduğu görülür. Derse dokununca sınıfın haftası açılır. Mavi başlıklı (altta dört renk seçeneği), öğretmen renklerinde kartlı, animasyonlu haftalık çizelge (timetable, weekly schedule).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1546a0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#171a1f,#f1f3f5);--soft:light-dark(#565d67,#b5bcc5);--line:light-dark(#dfe3e8,#343a43);--top:#1546a0;--sun:#fff;--on:#1546a0;--t0:#1d62c9;--t1:#c2337a;--t2:#0f766e;--t3:#b04a0c;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1)}
+/* Renk takimlari */
+:root[data-renk=yesil]{--top:#0f5a43;--sun:#d3f58e;--on:#0b3a2b}
+:root[data-renk=mercan]{--top:#b93636;--sun:#ffe9df;--on:#7a1f1f}
+:root[data-renk=sade]{--top:#1f2227;--sun:#fff;--on:#1f2227;--t0:#454b54;--t1:#454b54;--t2:#454b54;--t3:#454b54}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--top);color:#fff;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:16px}
+.in{max-width:1240px;margin:auto}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:clamp(25px,4.5vw,42px);line-height:1.05;font-weight:800;margin:0}
+#date{margin:0;font-size:15px;color:#ffffffe0}
+button,input{font:inherit;font-size:16px;border-radius:12px}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:0;background:none;color:inherit;cursor:pointer;transition:transform 140ms var(--out)}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#list :focus-visible,dialog :focus-visible{outline-color:var(--ink)}
+
+/* Secili dugmenin arkasinda kayan sari alan */
+.nav{position:relative;display:grid;gap:4px}
+.nav button{position:relative;color:#fff;font-weight:600;padding:0;transition:transform 140ms var(--out),color 200ms ease}
+.nav button[aria-pressed=true]{color:var(--on)}
+.pill{position:absolute;left:0;top:0;background:var(--sun);border-radius:12px;opacity:0;transition:transform 260ms var(--io),opacity 160ms ease}
+#who{grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin-bottom:12px}
+#who button{display:grid;justify-items:center;gap:1px;padding:7px 0 6px;font-size:15px;line-height:1.2}
+#who small{font-size:13px;font-weight:400;opacity:.9}
+.av{position:relative;display:grid;place-items:center;width:46px;height:46px;margin-bottom:3px;color:#fff;font-size:17px;font-weight:800}
+.av svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.av circle{fill:none;stroke-width:3}
+.av .f{fill:#fff;stroke:none;transition:fill 200ms ease}.av i{color:var(--c);transition:color 200ms ease}
+[aria-pressed=true] .av .f{fill:var(--c)}[aria-pressed=true] .av i{color:#fff}
+.av .r{stroke:#fff;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 600ms var(--out)}
+[aria-pressed=true] .av .r{stroke:var(--on)}
+.av i{position:relative}
+.all{display:grid;grid-template-columns:18px 18px;gap:4px;place-content:center}
+.all b{width:18px;height:18px;border-radius:50%;background:#fff;transition:background 200ms ease}
+[aria-pressed=true] .all b{background:var(--c)}
+#renk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px;color:var(--ink);font-weight:600}
+#renk button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 8px;border:2px solid var(--line)}
+#renk button[aria-pressed=true]{border-color:var(--ink)}
+#renk i{border:1px solid var(--soft);width:26px;height:26px;border-radius:50%}
+#days{grid-template-columns:repeat(6,minmax(0,1fr))}
+#days button{min-height:46px}
+#days .bg::after{content:'';position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor}
+#q{display:block;width:100%;min-height:46px;margin-top:10px;border:2px solid transparent;background:#fff;color:#171a1f;padding:0 14px}
+#q::placeholder{color:#565d67}
+
+main{padding-block:4px 32px;overflow-x:clip}
+h2{font-size:28px;line-height:1.1;font-weight:800;margin:20px 0 14px}
+h2 small{font-size:15px;font-weight:600;color:var(--soft);margin-left:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 20px;align-items:start}
+.one{max-width:560px}
+section{--tint:light-dark(color-mix(in oklab,var(--c) 11%,#fff),color-mix(in oklab,var(--c) 32%,#14171c))}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;margin-bottom:10px}
+.hd>i{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-style:normal}
+h3{font-size:18px;line-height:1.2;margin:0;font-weight:800}
+.st{margin:0;color:var(--soft);font-size:15px;line-height:1.3}
+.st.on{color:var(--ink);font-weight:600}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.d{position:relative;overflow:hidden;width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;text-align:left;background:var(--tint);border-radius:14px;font-variant-numeric:tabular-nums}
+.d:active{transform:scale(.98)}
+.d b{display:block;font-size:20px;line-height:1.2;font-weight:800}
+.d span{display:block;font-size:14px;color:var(--soft)}
+.d time{font-weight:600;font-size:17px}
+.d .lab{color:var(--ink);font-weight:600;background:var(--bg);border-radius:8px;padding:3px 8px}
+.past .d{opacity:.6}
+.now .d{background:var(--c);color:#fff;padding-bottom:24px}
+.now .d span{color:#fff}.now .d .lab{background:#fff;color:#171a1f}
+.bar{position:absolute;left:12px;right:12px;bottom:9px;height:5px;border-radius:3px;overflow:hidden;background:#0005}
+.bar i{display:block;height:100%;background:var(--sun);transform-origin:left;transition:transform 600ms var(--out)}
+.none{background:light-dark(#f2f4f6,#22272e);border-radius:14px;padding:14px;color:var(--soft);margin:0}
+@media(hover:hover) and (pointer:fine){.d:hover{box-shadow:inset 0 0 0 2px var(--c)}.nav button:not([aria-pressed=true]):hover{background:#ffffff1c}}
+
+dialog{--c:var(--top);position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:85vh;max-height:85dvh;margin:0 auto;border:0;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform 320ms var(--drawer),overlay 320ms allow-discrete,display 320ms allow-discrete}
+dialog[open]{transform:none}
+@starting-style{dialog[open]{transform:translateY(100%)}}
+dialog::backdrop{background:#0b0d10;opacity:0;transition:opacity 320ms ease,overlay 320ms allow-discrete,display 320ms allow-discrete}
+dialog[open]::backdrop{opacity:.6}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+dialog.drag{transition:none}
+.grip{touch-action:none;cursor:grab;margin:0 -20px;padding:10px 20px 16px;background:var(--c);color:#fff}
+.grip::before{content:'';display:block;width:42px;height:5px;border-radius:3px;background:#fff9;margin:0 auto 12px}
+.grip h2{margin:0;font-size:32px}.grip p{margin:4px 0 0}
+#sb p{margin:14px 0;font-size:17px}
+#sb h3{margin:18px 0 6px}
+#sb li{display:grid;grid-template-columns:94px 52px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#sb ul{gap:0}#sb li.me{font-weight:800}
+#shut{width:100%;min-height:50px;margin-top:18px;background:var(--c);color:#fff;font-weight:800}
+footer{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:14px}
+footer .in{border-top:1px solid var(--line);padding-top:14px}
+footer p{margin:0 0 6px;max-width:75ch}
+@media(max-width:700px){
+header{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:12px}
+#days{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--top);border-top:1px solid #ffffff30;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+#days button{min-height:52px}
+main{padding-block:0 20px;min-height:60vh;min-height:60dvh;touch-action:pan-y pinch-zoom}
+footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){
+button,.pill,.bar i,.av .r{transition:opacity 160ms ease,color 160ms ease}
+button:active,.d:active{transform:none}
+dialog{transform:none;opacity:0;transition:opacity 200ms ease,overlay 200ms allow-discrete,display 200ms allow-discrete}
+dialog[open]{opacity:1}
+@starting-style{dialog[open]{transform:none;opacity:0}}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top"><h1>Ders programımız</h1>
+<p id="date"></p></div>
+<div id="who" class="nav" role="group" aria-label="Öğretmen"></div>
+<div id="days" class="nav" role="group" aria-label="Gün"></div>
+<input id="q" type="search" placeholder="Sınıf ara: 3E, 6/A, LAB-2" aria-label="Sınıf, ders veya laboratuvar ara" autocomplete="off" enterkeyhint="search">
+</div></header>
+<main><div class="in" id="list"></div></main>
+<dialog id="sheet" aria-labelledby="sh"><div class="grip" id="grip"><h2 id="sh"></h2><p id="sp"></p></div><div id="sb"></div><button id="shut">Kapat</button></dialog>
+<footer><div class="in">
+<div id="renk" role="group" aria-label="Renk seçimi"></div>
+<p>Muhammed Yunus Hoca’nın programında yalnızca başlangıç saatleri yazıyor. “Şu an derste” bilgisi için bu dersler 35 dakika, kulüp 30 dakika sayıldı.</p>
+<p>Halil İbrahim Hoca’nın Salı günü için görsel yoktu; o gün dersi yok kabul edildi.</p>
+</div></footer>
+<script>
+/* ===== PROGRAM =====
+   Ders değişince yalnızca bu bölümü düzenleyin.
+   Satır: [başlangıç, bitiş ('' = bilinmiyor), sınıf, ders/kademe, yer, not]
+   Günler: 0 Pazartesi, 1 Salı, 2 Çarşamba, 3 Perşembe, 4 Cuma */
+const PROGRAM = [
+ {ad:'Emre Hoca', kisa:'Emre', gun:[
+  [['10:20','10:50','Timsahlar','Bilişim, anaokulu','LAB-1'],['10:55','11:25','Kaplanlar','Bilişim, anaokulu','LAB-1'],['13:20','13:50','Yunuslar','Bilişim, anaokulu','LAB-1']],
+  [['10:20','10:50','Kuzular','Bilişim, anaokulu','LAB-1'],['10:55','11:25','Pandalar','Bilişim, anaokulu','LAB-1'],['11:30','12:00','Sincaplar','Bilişim, anaokulu','LAB-1']],
+  [['10:05','10:40','4/A','Bilişim','LAB-2'],['10:50','11:25','4/A','Yapay zeka','LAB-2'],['11:35','12:10','4/C','Bilişim','LAB-2'],['12:55','13:30','4/C','Yapay zeka','LAB-2'],['13:45','14:20','4/E','Bilişim','LAB-2'],['14:35','15:10','4/E','Yapay zeka','LAB-2']],
+  [['10:50','11:25','4/B','Bilişim','LAB-2'],['11:35','12:10','4/B','Yapay zeka','LAB-2'],['12:55','13:30','4/D','Bilişim','LAB-2'],['13:45','14:20','4/D','Yapay zeka','LAB-2']],
+  []]},
+ {ad:'İmge Hoca', kisa:'İmge', gun:[
+  [['10:50','11:25','3/A','Bilişim',''],['12:55','13:30','3/D','Bilişim',''],['14:35','15:10','3/C','Bilişim','']],
+  [['10:50','11:25','1/C','Bilişim',''],['12:55','13:30','1/B','Bilişim',''],['14:35','15:10','1/A','Bilişim',''],['15:25','16:00','3/B','Bilişim',''],['16:10','16:45','3/E','Bilişim','','Perşembeden alındı']],
+  [],
+  [],
+  [['10:05','10:40','2/A','Bilişim',''],['10:50','11:25','2/D','Bilişim',''],['11:35','12:10','2/E','Bilişim',''],['12:55','13:30','2/B','Bilişim',''],['14:35','15:10','2/C','Bilişim','']]]},
+ {ad:'Halil İbrahim Hoca', kisa:'Halil', gun:[
+  [['11:25','12:00','6/C','','']],
+  [],
+  [['09:50','10:25','6/A','',''],['10:40','11:15','6/E','',''],['14:00','14:35','6/B','','']],
+  [['09:00','09:35','6/C','',''],['13:30','14:00','Ortaokul Bilişim Kulübü','','Lise bilişim'],['14:45','15:20','6/D','','']],
+  [['09:00','09:35','6/E','',''],['10:40','11:15','6/D','',''],['11:25','12:00','6/A','',''],['12:45','13:20','10-AND-A','',''],['14:15','14:50','10-FEN-B','',''],['15:00','15:35','10-FEN-A','',''],['15:40','16:15','10-AND-B','',''],['16:25','17:00','6/B','','']]]},
+ {ad:'Muhammed Yunus Hoca', kisa:'Yunus', gun:[
+  [['15:40','','9F/A','Lise','LAB-3']],
+  [['12:10','','7/C','5. ders','LAB-2'],['14:15','','9A/A','7. ders','LAB-3']],
+  [['12:45','','9A/B','5. ders','LAB-3'],['16:25','','5/B','9. ders','LAB-1']],
+  [['10:40','','7/D','3. ders','LAB-1'],['12:20','','9F/B','5. ders','LAB-3']],
+  [['09:50','','7/B','2. ders','LAB-1'],['11:25','','7/A','4. ders','LAB-1'],['13:30','','KLP 9','6. ders, lise kulüp',''],['14:45','','5/A','7. ders','LAB-1'],['15:40','','5/D','8. ders','LAB-2'],['16:25','','5/C','9. ders','LAB-3']]]}
+];
+/* ===== PROGRAM SONU ===== */
+{
+const GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'], KG=['Pzt','Sal','Çar','Per','Cum'];
+const RENK=[0,1,2,3].map(i=>`var(--t${i})`);
+const TAKIM=[['mavi','Mavi','#1546a0'],['yesil','Yeşil','#0f5a43'],['mercan','Mercan','#b93636'],['sade','Sade','#1f2227']];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fold=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const dk=t=>{const [h,m]=t.split(':');return h*60+ +m};
+const son=d=>d[1]?dk(d[1]):dk(d[0])+(d[2].startsWith('KLP')?30:35);
+const saat=n=>String(n/60|0).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const sure=n=>n<60?n+' dk':(n/60|0)+' sa'+(n%60?' '+n%60+' dk':'');
+const bugun=()=>{const g=(new Date().getDay()+6)%7;return g<5?g:-1};
+const simdi=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const oran=(d,n)=>Math.max(0,Math.min(1,(n-dk(d[0]))/(son(d)-dk(d[0]))));
+const az=matchMedia('(prefers-reduced-motion: reduce)');
+let gun=bugun()<0?0:bugun(), kim=-1, eski=bugun();
+try{const k=+(localStorage.getItem('dp-kim')??-1);if(PROGRAM[k])kim=k}catch{}
+
+/* Öğretmenin şu anki durumu: [kısa, uzun, süren ders] */
+function durum(ds,n){
+  const a=ds.find(d=>dk(d[0])<=n&&n<son(d));
+  if(a)return ['Derste',a[2]+' dersinde, '+(a[1]?'':'yaklaşık ')+sure(son(a)-n)+' kaldı',a];
+  const s=ds.find(d=>dk(d[0])>n);
+  if(s)return ['Boş','Şu an boş, '+s[2]+' dersine '+sure(dk(s[0])-n)+' var'];
+  return ds.length?['Bitti','Bugünkü dersleri bitti']:['Yok',''];
+}
+
+$('who').innerHTML='<span class="pill"></span><button data-k="-1"><span class="av all">'+RENK.map(c=>`<b style="--c:${c}"></b>`).join('')+'</span>Herkes<small id="kac"></small></button>'+
+  PROGRAM.map((p,i)=>`<button data-k="${i}"><span class="av" style="--c:${RENK[i]}"><svg viewBox="0 0 46 46" aria-hidden="true"><circle class="f" cx="23" cy="23" r="18"/><circle class="r" cx="23" cy="23" r="21" pathLength="100"/></svg><i style="font-style:normal">${esc(p.kisa[0])}</i></span>${esc(p.kisa)}<small></small></button>`).join('');
+$('days').innerHTML='<span class="pill"></span>'+[...KG,'Hafta'].map((g,i)=>`<button data-g="${i}" aria-label="${GUN[i]||'Tüm hafta'}">${g}</button>`).join('');
+
+function boya(r){
+  const t=TAKIM.find(t=>t[0]===r)||TAKIM[0];
+  document.documentElement.dataset.renk=t[0];
+  document.querySelector('meta[name=theme-color]').content=t[2];
+  $('renk').innerHTML='Renk '+TAKIM.map(x=>`<button id="r-${x[0]}" aria-pressed="${x===t}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('');
+}
+let renk='mavi';try{renk=localStorage.getItem('dp-renk')||renk}catch{}
+boya(renk);
+$('renk').onclick=e=>{const x=e.target.closest('button');if(!x)return;const r=x.id.slice(2);try{localStorage.setItem('dp-renk',r)}catch{}boya(r);$(x.id).focus({preventScroll:true})};
+
+function hap(nav,ani=true){
+  const p=nav.querySelector('.pill'), b=nav.querySelector('[aria-pressed=true]');
+  if(!b){p.style.opacity=0;return}
+  const gizli=p.style.opacity!=='1';
+  if(!ani||gizli)p.style.transition='none';
+  p.style.width=b.offsetWidth+'px';p.style.height=b.offsetHeight+'px';
+  p.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;p.style.opacity=1;
+  if(!ani||gizli){p.offsetWidth;p.style.transition=''}
+}
+
+function ders(d,i,g,j,b,n){
+  const c=g!==b?'':son(d)<=n?'past':dk(d[0])<=n?'now':'', alt=[d[3],d[5]].filter(Boolean).join(', ');
+  return `<li class="${c}"><button class="d" id="d-${i}-${g}-${j}"><div><time>${d[0]}</time><span>${d[1]}</span></div><div><b>${esc(d[2])}</b>${alt?`<span>${esc(alt)}</span>`:''}</div>${d[4]?`<span class="lab">${esc(d[4])}</span>`:''}${c==='now'?`<div class="bar"><i style="transform:scaleX(${oran(d,n)})"></i></div>`:''}</button></li>`;
+}
+function ciz(){
+  if(bugun()!==eski){eski=bugun();if(eski>=0)gun=eski}
+  const q=fold($('q').value), n=simdi(), b=bugun(), odak=document.activeElement?.id;
+  $('date').textContent=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+(b<0?', ders yok':'');
+  for(const x of $('days').querySelectorAll('button')){x.ariaPressed=!q&&gun===+x.dataset.g;x.className=+x.dataset.g===b?'bg':''}
+  let derste=0;
+  for(const x of $('who').querySelectorAll('button')){
+    const k=+x.dataset.k;x.ariaPressed=kim===k;
+    if(k<0)continue;
+    const [kisa,uzun,a]=b<0?['Yok','']:durum(PROGRAM[k].gun[b],n);
+    if(a)derste++;
+    x.querySelector('small').textContent=kisa;
+    x.ariaLabel=PROGRAM[k].ad+(uzun?', '+uzun:', bugün dersi yok');
+    x.querySelector('.r').style.strokeDasharray=(a?Math.max(3,oran(a,n)*100):0)+' 100';
+    x.querySelector('.r').style.opacity=a?1:0;
+  }
+  $('kac').textContent=derste?derste+' derste':'Tümü';
+  hap($('days'));hap($('who'));
+  let out='';
+  for(const g of q||gun===5?[0,1,2,3,4]:[gun]){
+    let say=0;
+    const kol=PROGRAM.map((p,i)=>{
+      if(kim>=0&&kim!==i)return '';
+      const ds=p.gun[g].map((d,j)=>[d,j]).filter(([d])=>!q||fold(d[2]).startsWith(q)||[d[3],d[4],p.ad].some(x=>fold(x).includes(q)));
+      if(q&&!ds.length)return '';
+      say+=ds.length;
+      const [,uzun,a]=g===b?durum(p.gun[g],n):[];
+      return `<section style="--c:${RENK[i]}"><div class="hd"><i aria-hidden="true">${esc(p.kisa[0])}</i><h3>${esc(p.ad)}</h3><p class="st${a?' on':''}">${esc(uzun||(ds.length?ds.length+' ders':'Bu gün boş'))}</p></div>`+
+        (ds.length?'<ul>'+ds.map(([d,j])=>ders(d,i,g,j,b,n)).join('')+'</ul>':'<p class="none">Ders yok</p>')+'</section>';
+    }).join('');
+    if(kol)out+=`<h2>${GUN[g]}<small>${g===b?'bugün, ':''}${say} ders</small></h2><div class="cols${kim>=0?' one':''}">${kol}</div>`;
+  }
+  $('list').innerHTML=out||'<h2>Sonuç yok</h2><p>Bu aramayla eşleşen ders bulunamadı. Sınıfı 3E veya 3/E gibi yazabilir, öğretmen seçimini Herkes yapabilirsiniz.</p>';
+  if(odak?.startsWith('d-'))$(odak)?.focus({preventScroll:true});
+}
+/* Yeni içerik geldiği yönden, küçük bir sırayla girer */
+function gir(x,y){
+  $('list').style.transform='';
+  [...$('list').querySelectorAll('h2,.hd,li,.none')].slice(0,14).forEach((e,i)=>e.animate(
+    az.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translate(${x}px,${y}px)`},{opacity:1,transform:'none'}],
+    {duration:240,delay:az.matches?0:Math.min(i,8)*30,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}));
+}
+function git(g){
+  if(g===gun&&!$('q').value){scrollTo({top:0,behavior:az.matches?'auto':'smooth'});return}
+  const yon=g>gun?1:-1;gun=g;$('q').value='';ciz();scrollTo(0,0);gir(yon*36,0);
+}
+$('days').onclick=e=>{const x=e.target.closest('button');if(x)git(+x.dataset.g)};
+$('who').onclick=e=>{const x=e.target.closest('button');if(!x)return;const k=+x.dataset.k;if(k===kim)return;
+  kim=k;try{localStorage.setItem('dp-kim',k)}catch{}ciz();gir(0,10)};
+$('q').oninput=ciz;
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+
+/* Günler parmağı izleyerek kayar; ekran kenarı geri hareketine bırakılır */
+let bas=null;const ana=document.querySelector('main'), L=$('list');
+const birak=()=>{const m=L.style.transform;L.style.transform='';bas=null;if(m)L.animate([{transform:m},{transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})};
+ana.addEventListener('touchstart',e=>{const t=e.touches[0];if(bas)birak();
+  bas=e.touches.length===1&&!$('q').value&&gun<5&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,t:e.timeStamp,yatay:null}:null},{passive:true});
+ana.addEventListener('touchmove',e=>{if(!bas)return;const t=e.touches[0],x=t.clientX-bas.x,y=t.clientY-bas.y;
+  if(bas.yatay===null&&Math.hypot(x,y)>10)bas.yatay=Math.abs(x)>Math.abs(y)*1.3;
+  if(bas.yatay===false){bas=null;return}
+  if(bas.yatay&&!az.matches)L.style.transform=`translateX(${(x<0&&gun===4)||(x>0&&gun===0)?x*.2:x*.8}px)`},{passive:true});
+ana.addEventListener('touchcancel',()=>{if(bas)birak()});
+ana.addEventListener('touchend',e=>{if(!bas)return;const x=e.changedTouches[0].clientX-bas.x,hiz=Math.abs(x)/(e.timeStamp-bas.t||1),g=gun+(x<0?1:-1);
+  if(bas.yatay&&(Math.abs(x)>90||Math.abs(x)>30&&hiz>.4)&&g>=0&&g<5){bas=null;git(g)}else birak()});
+
+/* Ders ayrıntısı: alttan açılan panel */
+const S=$('sheet');
+L.addEventListener('click',e=>{const x=e.target.closest('.d');if(!x)return;
+  const [,i,g,j]=x.id.split('-').map(Number),p=PROGRAM[i],d=p.gun[g][j],n=simdi(),bu=g===bugun();
+  S.style.setProperty('--c',RENK[i]);
+  $('sh').textContent=d[2];$('sp').textContent=p.ad;
+  const hal=!bu?'':n<dk(d[0])?sure(dk(d[0])-n)+' sonra başlıyor':n<son(d)?'Şu an sürüyor, '+(d[1]?'':'yaklaşık ')+sure(son(d)-n)+' kaldı':'Bugünkü ders bitti';
+  const hep=PROGRAM.flatMap((p,a)=>p.gun.flatMap((ds,b)=>ds.map((d,c)=>({p,a,b,c,d})))).filter(o=>o.d[2]===d[2]).sort((a,b)=>a.b-b.b||dk(a.d[0])-dk(b.d[0]));
+  $('sb').innerHTML=`<p><b>${GUN[g]} ${d[0]}${d[1]?'–'+d[1]:''}</b>${d[1]?'':' (bitiş saati yazılmamış)'}${hal?'<br>'+hal:''}</p>`+
+    ([d[3],d[4],d[5]].some(Boolean)?`<p>${[d[3],d[4],d[5]].filter(Boolean).map(esc).join('<br>')}</p>`:'')+
+    `<h3>${esc(d[2])} bu hafta ${hep.length} ders</h3><ul>`+hep.map(o=>`<li class="${o.a===i&&o.b===g&&o.c===j?'me':''}"><span>${GUN[o.b]}</span><span>${o.d[0]}</span><span>${esc([o.p.kisa,o.d[3].split(',')[0]].filter(Boolean).join(', '))}</span></li>`).join('')+'</ul>';
+  S.style.transform='';S.showModal();S.scrollTop=0});
+$('shut').onclick=()=>S.close();
+S.onclick=e=>{if(e.target===S&&e.clientY<S.getBoundingClientRect().top)S.close()};
+let cek=null;const tut=$('grip');
+tut.onpointerdown=e=>{cek={y:e.clientY,t:e.timeStamp};tut.setPointerCapture(e.pointerId);S.classList.add('drag')};
+tut.onpointermove=e=>{if(cek&&!az.matches){const y=e.clientY-cek.y;S.style.transform=`translateY(${y>0?y:y*.15}px)`}};
+tut.onpointerup=tut.onpointercancel=e=>{if(!cek)return;const y=e.clientY-cek.y,h=y/(e.timeStamp-cek.t||1);cek=null;
+  S.offsetWidth;S.classList.remove('drag');S.style.transform='';if(e.type==='pointerup'&&(y>110||y>20&&h>.4))S.close()};
+
+let dakika=simdi();
+setInterval(()=>{if(simdi()===dakika||S.open||bas)return;dakika=simdi();ciz()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.open)ciz()});
+const boy=new ResizeObserver(()=>{hap($('days'),false);hap($('who'),false)});boy.observe($('who'));boy.observe($('days'));
+ciz();gir(0,12);
+}
+</script>
+</body>
+</html>
